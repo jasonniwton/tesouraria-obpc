@@ -248,7 +248,6 @@ table.t tr.hl td:first-child{box-shadow:inset 3px 0 0 #e0b800}
   <label>Senha<input type="password" id="lgSenha" required autocomplete="current-password"></label>
   <button class="btn pri" type="submit">Entrar</button>
   <button class="lk" type="button" id="lgEsqueci">Esqueci minha senha</button>
-  <a class="lk" id="lgSolicitar" style="display:block;text-align:center;margin-top:4px;text-decoration:none" href="mailto:jason.niwton@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20acesso%20%E2%80%94%20Tesouraria%20OBPC&amp;body=Olá, Jason.%0D%0A%0D%0AGostaria de solicitar acesso ao sistema da Tesouraria da OBPC.%0D%0A%0D%0ANome completo:%20%0D%0AE-mail para acesso:%20%0D%0ATelefone:%20%0D%0AFunção na igreja:%20%0D%0AMotivo do acesso:%20%0D%0A%0D%0AObrigado(a).">Não tem acesso? Solicitar acesso</a>
   <div id="lgMsg"></div>
 </form></div>
 <main>
@@ -390,7 +389,7 @@ function renderBanner(){
 function telaLogin(msg){
   $('#login').hidden=false;$('#lgMsg').textContent=msg||'';
   const box=$('#lgUsers');
-  box.innerHTML='<div class="lgT">Quem está entrando?</div>'+USUARIOS.map((u,i)=>`<button type="button" data-u="${i}"><span class="av">${esc(u.sigla||u.nome.split(' ').map(p=>p[0]).slice(0,2).join(''))}</span>${esc(u.nome)}</button>`).join('')+'<button type="button" data-u="outro" class="outro">Outro e-mail</button>';
+  box.innerHTML='<div class="lgT">Quem está entrando?</div>'+USUARIOS.map((u,i)=>`<button type="button" data-u="${i}"><span class="av">${esc(u.sigla||u.nome.split(' ').map(p=>p[0]).slice(0,2).join(''))}</span>${esc(u.nome)}</button>`).join('');
   const escolher=k=>{box.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.u===String(k)));
     if(k==='outro'){$('#lgEmailL').hidden=false;$('#lgEmail').value='';$('#lgEmail').focus()}
     else{$('#lgEmailL').hidden=true;$('#lgEmail').value=USUARIOS[k].email;$('#lgSenha').focus()}};
@@ -400,7 +399,7 @@ function telaLogin(msg){
     const {data,error}=await sb.auth.signInWithPassword({email:$('#lgEmail').value.trim(),password:$('#lgSenha').value});
     if(error){$('#lgMsg').textContent='E-mail ou senha incorretos.';return}
     if(data&&data.session)setTimeout(()=>aposLogin(data.session),0);};
-  $('#lgEsqueci').onclick=async()=>{const em=$('#lgEmail').value.trim();if(!em){$('#lgMsg').textContent='Digite seu e-mail acima e clique de novo.';return}
+  $('#lgEsqueci').onclick=async()=>{const em=$('#lgEmail').value.trim();if(!em){$('#lgMsg').textContent='Escolha acima quem está entrando e clique de novo.';return}
     const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.href.split('#')[0]});
     $('#lgMsg').textContent=error?'Não foi possível enviar o e-mail.':'Enviamos um link para redefinir a senha.'};
 }
