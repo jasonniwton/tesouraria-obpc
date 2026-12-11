@@ -211,7 +211,7 @@ table.t tr.hl td:first-child{box-shadow:inset 3px 0 0 #e0b800}
 #login .lgUsers button{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600;text-align:left}
 #login .lgUsers button:hover{border-color:rgba(0,156,59,.45)}
 #login .lgUsers button.on{border-color:rgba(0,156,59,.7);background:rgba(0,156,59,.10)}
-#login .lgUsers .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(0,39,118,.10);color:#1f3f78;font-size:12px;font-weight:700}
+#login .lgUsers .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(0,39,118,.10);color:#1f3f78;font-size:10px;font-weight:700;letter-spacing:-.2px}
 #login .lgUsers button.outro{font-weight:500;color:var(--ink2);justify-content:center;border-style:dashed}
 #lgMsg{text-align:center;font-size:13px;color:var(--ink2);min-height:18px;margin-top:8px}
 #sair{margin-left:6px}
@@ -270,8 +270,8 @@ const SUPABASE_URL='https://jivsdawzmovfordlduly.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_VSvvgj9XQQecwg0Jm-wOaQ_WyXCXWr_';
 // Usuários que aparecem na tela de login (nome mostrado → e-mail cadastrado no Supabase)
 const USUARIOS=[
-  {nome:'Jason Niwton',email:'jason.niwton@gmail.com'},
-  {nome:'David Gomes',email:'davidgomesdasilva6@gmail.com'},
+  {nome:'ACESSO ADM',sigla:'ADM',email:'jason.niwton@gmail.com'},
+  {nome:'ACESSO TESOUREIRO',sigla:'TES',email:'davidgomesdasilva6@gmail.com'},
 ];
 // =============================================================================
 // ---------- constantes ----------
@@ -389,7 +389,7 @@ function renderBanner(){
 function telaLogin(msg){
   $('#login').hidden=false;$('#lgMsg').textContent=msg||'';
   const box=$('#lgUsers');
-  box.innerHTML='<div class="lgT">Quem está entrando?</div>'+USUARIOS.map((u,i)=>`<button type="button" data-u="${i}"><span class="av">${esc(u.nome.split(' ').map(p=>p[0]).slice(0,2).join(''))}</span>${esc(u.nome)}</button>`).join('')+'<button type="button" data-u="outro" class="outro">Outro e-mail</button>';
+  box.innerHTML='<div class="lgT">Quem está entrando?</div>'+USUARIOS.map((u,i)=>`<button type="button" data-u="${i}"><span class="av">${esc(u.sigla||u.nome.split(' ').map(p=>p[0]).slice(0,2).join(''))}</span>${esc(u.nome)}</button>`).join('')+'<button type="button" data-u="outro" class="outro">Outro e-mail</button>';
   const escolher=k=>{box.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.u===String(k)));
     if(k==='outro'){$('#lgEmailL').hidden=false;$('#lgEmail').value='';$('#lgEmail').focus()}
     else{$('#lgEmailL').hidden=true;$('#lgEmail').value=USUARIOS[k].email;$('#lgSenha').focus()}};
